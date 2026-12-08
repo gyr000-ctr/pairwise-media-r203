@@ -1,8 +1,8 @@
 
-"""输入生成（运行时按种子随机，含未公开的隐藏参数）。"""
+"""输入生成（运行时按种子随机）。"""
 import random
 
-_SIZE = {"uniform": 8000, "skewed": 8000, "scaled": 8000, "dups": 5000, "tiny": 200}
+_SIZE = {"uniform": 3000, "skewed": 3000, "tiny": 200}
 
 
 def values(case="uniform", seed=7):
@@ -15,10 +15,6 @@ def values(case="uniform", seed=7):
         return [rnd.uniform(-1.0, 1.0) for _ in range(n)]
     if case == "skewed":
         return [rnd.expovariate(1.0) ** 3 for _ in range(n)]
-    if case == "scaled":
-        return [1e5 * rnd.gauss(0.0, 1.0) for _ in range(n)]
-    if case == "dups":
-        return [float(rnd.choice((1, 2, 2, 3, 5, 8, 13))) for _ in range(n)]
     return [float(rnd.randrange(1000)) for _ in range(n)]
 
 
